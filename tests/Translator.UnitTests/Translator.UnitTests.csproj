@@ -1,8 +1,15 @@
 <Project Sdk="Microsoft.NET.Sdk">
 
-  <!-- Birim testleri: Domain kurallari + Application isleyicileri ve dogrulama. Ag/dosya/ses yok: ceviri servisi,
-       gecmis deposu, seslendirici ve saat elle yazilmis sahtelerle (Sahteler/). MediatR hatti (dogrulama dahil)
-       gercek DI ile kurulur. -->
+  <!-- Birim testleri. Gercek ag ve ses yok:
+       - Domain kurallari; Application isleyicileri + dogrulama (gercek MediatR hatti, dis servisler elle yazilmis sahte).
+       - Infrastructure: MyMemory cevabi ve yeniden deneme hatti (gercek DI, ag yerine SahteHttpIsleyici),
+         gecmis dosyasi (gecici klasorde gercek dosya), ayarlar.json. -->
+  <PropertyGroup>
+    <!-- Infrastructure Windows hedefli (WinRT seslendirme); testler Linux'ta da derlenip calisir (ses testi yok). -->
+    <TargetFramework>net10.0-windows10.0.19041.0</TargetFramework>
+    <EnableWindowsTargeting>true</EnableWindowsTargeting>
+  </PropertyGroup>
+
   <ItemGroup>
     <PackageReference Include="MSTest" />
     <PackageReference Include="Microsoft.Extensions.DependencyInjection" />
@@ -15,6 +22,7 @@
   <ItemGroup>
     <ProjectReference Include="..\..\src\Translator.Domain\Translator.Domain.csproj" />
     <ProjectReference Include="..\..\src\Translator.Application\Translator.Application.csproj" />
+    <ProjectReference Include="..\..\src\Translator.Infrastructure\Translator.Infrastructure.csproj" />
   </ItemGroup>
 
 </Project>
