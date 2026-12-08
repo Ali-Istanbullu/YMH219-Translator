@@ -1,0 +1,20 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- Birim testleri: Domain kurallari + Application isleyicileri ve dogrulama. Ag/dosya/ses yok: ceviri servisi,
+       gecmis deposu, seslendirici ve saat elle yazilmis sahtelerle (Sahteler/). MediatR hatti (dogrulama dahil)
+       gercek DI ile kurulur. -->
+  <ItemGroup>
+    <PackageReference Include="MSTest" />
+    <PackageReference Include="Microsoft.Extensions.DependencyInjection" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Using Include="Microsoft.VisualStudio.TestTools.UnitTesting" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\src\Translator.Domain\Translator.Domain.csproj" />
+    <ProjectReference Include="..\..\src\Translator.Application\Translator.Application.csproj" />
+  </ItemGroup>
+
+</Project>
