@@ -2,6 +2,7 @@
   <Folder Name="/src/">
     <Project Path="src/Translator.Domain/Translator.Domain.csproj" />
     <Project Path="src/Translator.Application/Translator.Application.csproj" />
+    <Project Path="src/Translator.Infrastructure/Translator.Infrastructure.csproj" />
   </Folder>
   <Folder Name="/tests/">
     <Project Path="tests/Translator.UnitTests/Translator.UnitTests.csproj" />
