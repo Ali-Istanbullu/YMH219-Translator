@@ -1,0 +1,21 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- Uygulama is akislari (komut/sorgu + isleyici, MediatR), girdi dogrulama (FluentValidation) ve dis dunyaya
+       acilan arayuzler (ceviri servisi, gecmis deposu, seslendirici, saat). Domain'i bilir; HTTP'yi, dosyayi,
+       Windows'u ve formu BILMEZ. -->
+  <ItemGroup>
+    <PackageReference Include="MediatR" />
+    <PackageReference Include="FluentValidation" />
+    <PackageReference Include="FluentValidation.DependencyInjectionExtensions" />
+    <PackageReference Include="Microsoft.Extensions.Logging.Abstractions" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <InternalsVisibleTo Include="Translator.UnitTests" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\Translator.Domain\Translator.Domain.csproj" />
+  </ItemGroup>
+
+</Project>
