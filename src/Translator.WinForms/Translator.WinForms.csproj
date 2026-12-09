@@ -1,0 +1,29 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- Translator.exe: pencere (IAnaGorunum'un WinForms hali), genel hata yakalayici ve katmanlarin birbirine
+       baglanmasi (DI, sadece Program.cs'te). Ekran davranisi Presentation'daki AnaSunucu'da. -->
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows10.0.19041.0</TargetFramework>
+    <EnableWindowsTargeting>true</EnableWindowsTargeting>
+    <UseWindowsForms>true</UseWindowsForms>
+    <AssemblyName>Translator</AssemblyName>
+    <Product>Translator</Product>
+    <SatelliteResourceLanguages>tr</SatelliteResourceLanguages>
+    <ApplicationIcon>..\..\assets\translator.ico</ApplicationIcon>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.Extensions.DependencyInjection" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <InternalsVisibleTo Include="Translator.SmokeTests" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\Translator.Infrastructure\Translator.Infrastructure.csproj" />
+    <ProjectReference Include="..\Translator.Presentation\Translator.Presentation.csproj" />
+  </ItemGroup>
+
+</Project>
