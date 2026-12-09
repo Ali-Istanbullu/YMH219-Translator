@@ -5,6 +5,7 @@ using Translator.Application.Ceviriler;
 using Translator.Application.Gecmis;
 using Translator.Application.Ortak;
 using Translator.Application.Seslendirme;
+using Translator.Infrastructure.Ag;
 using Translator.Infrastructure.Ayarlar;
 using Translator.Infrastructure.Gecmis;
 using Translator.Infrastructure.MyMemory;
@@ -23,6 +24,7 @@ public static class BagimlilikKaydi
         servisler.AddSingleton(yollar);
         servisler.AddSingleton(ayarlar);
         servisler.AddSingleton<ISaat, SistemSaati>();
+        servisler.AddSingleton<IAgDurumu, SistemAgDurumu>();
         servisler.AddSingleton<IGecmisDeposu, JsonGecmisDeposu>();
         servisler.AddSingleton<ISeslendirici, WindowsSeslendirici>();
 

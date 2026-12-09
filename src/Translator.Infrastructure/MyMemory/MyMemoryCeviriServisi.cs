@@ -6,6 +6,7 @@ using Translator.Application.Ceviriler;
 using Translator.Application.Ortak;
 using Translator.Domain.Ceviriler;
 using Translator.Domain.Diller;
+using Translator.Infrastructure.Ag;
 using Translator.Infrastructure.Ayarlar;
 
 namespace Translator.Infrastructure.MyMemory;
@@ -13,12 +14,19 @@ namespace Translator.Infrastructure.MyMemory;
 // MyMemory ceviri servisi: GET /get?q=<metin>&langpair=<kaynak>|<hedef>[&de=<e-posta>]
 // HttpClient DI'dan gelir (IHttpClientFactory); yeniden deneme ve zaman asimlari HttpClient'in hattinda
 // (BagimlilikKaydi). Buraya gelen hata, denemeler bittikten SONRAKI sonuctur; adlandirilmis CeviriHatasi'na cevrilir.
+// Ag hic yoksa istek gonderilmeden (denemeler beklenmeden) Cevrimdisi denir. Wi-Fi kapaliyken Windows sunucu adini
+// cozerken "yok" demeyip bekleyebiliyor: o zaman sure dolar; sure dolunca ag yoksa yine Cevrimdisi denir.
 // Kullanicinin metni loglanmaz.
-internal sealed class MyMemoryCeviriServisi(HttpClient istemci, MyMemoryAyarlari ayarlar, ILogger<MyMemoryCeviriServisi> log)
-    : ICeviriServisi
+internal sealed class MyMemoryCeviriServisi(HttpClient istemci, MyMemoryAyarlari ayarlar, IAgDurumu ag,
+    ILogger<MyMemoryCeviriServisi> log) : ICeviriServisi
 {
     public async Task<Ceviri> CevirAsync(string metin, Dil kaynak, Dil hedef, CancellationToken iptal)
     {
+        if (!ag.BagliMi())
+        {
+            log.LogWarning("Ag baglantisi yok, istek gonderilmedi");
+            throw new CeviriHatasi(CeviriHataTuru.Cevrimdisi);
+        }
         string dilCifti = $"{kaynak.Kod}|{hedef.Kod}";
         var olcum = Stopwatch.StartNew();
         string govde;
@@ -45,16 +53,18 @@ internal sealed class MyMemoryCeviriServisi(HttpClient istemci, MyMemoryAyarlari
         }
         catch (TimeoutRejectedException hata)
         {
-            // Tek deneme ya da toplam sure doldu (Polly).
-            throw new CeviriHatasi(CeviriHataTuru.ZamanAsimi, hata);
+            // Tek deneme ya da toplam sure doldu (Polly). Bu arada ag gittiyse asil sebep o.
+            throw new CeviriHatasi(SureDolduSebebi(), hata);
         }
         catch (OperationCanceledException hata) when (!iptal.IsCancellationRequested)
         {
             // Iptali kullanici istemediyse bu da zaman asimidir. Kullanici iptali oldugu gibi yukari gider.
-            throw new CeviriHatasi(CeviriHataTuru.ZamanAsimi, hata);
+            throw new CeviriHatasi(SureDolduSebebi(), hata);
         }
         return MyMemoryCevapCozucu.Coz(govde, metin);
     }
+
+    private CeviriHataTuru SureDolduSebebi() => ag.BagliMi() ? CeviriHataTuru.ZamanAsimi : CeviriHataTuru.Cevrimdisi;
 
     // Metin ve e-posta URL'e kacirilarak yazilir ("|" -> %7C, bosluk -> %20, Turkce harfler UTF-8).
     private string Adres(string metin, string dilCifti)

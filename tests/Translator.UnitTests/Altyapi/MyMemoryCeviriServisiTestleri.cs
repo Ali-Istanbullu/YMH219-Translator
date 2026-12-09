@@ -202,6 +202,28 @@ public sealed class MyMemoryCeviriServisiTestleri
     }
 
     [TestMethod]
+    public async Task AgKartiBagliDegil_IstekGonderilmeden_Cevrimdisi()
+    {
+        using var kurulum = new AltyapiKurulumu();
+        kurulum.Ag.BagliSirasi = [false];
+
+        await CeviriHatasiBekle(kurulum, CeviriHataTuru.Cevrimdisi);
+        Assert.IsEmpty(kurulum.Http.Istekler);
+    }
+
+    [TestMethod]
+    public async Task SureDolduVeAgYok_ZamanAsimiDegilCevrimdisi()
+    {
+        // 09.12.2026, Ali'nin bilgisayari: Wi-Fi kapaliyken Windows sunucu adini cozerken bekledi, sure doldu ve
+        // "zamaninda cevap vermedi" yazdi. Istek gonderilirken ag gorunuyordu, sure dolunca yoktu.
+        using var kurulum = new AltyapiKurulumu();
+        kurulum.Ag.BagliSirasi = [true, false];
+        kurulum.Http.Bekle(TimeSpan.FromSeconds(30));
+
+        await CeviriHatasiBekle(kurulum, CeviriHataTuru.Cevrimdisi);
+    }
+
+    [TestMethod]
     public async Task KullaniciIptalEtti_CeviriHatasiDegil_IptalGelir()
     {
         using var kurulum = new AltyapiKurulumu();
