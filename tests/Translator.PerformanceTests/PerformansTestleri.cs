@@ -88,8 +88,9 @@ public sealed class PerformansTestleri
         new Ceviri(new string('s', 480), Enumerable.Range(0, 10).Select(i => new Alternatif($"alternatif {i}", 70)).ToList()),
         new DateTimeOffset(2026, 12, 8, 12, 0, 0, TimeSpan.Zero).AddSeconds(sira));
 
-    // Esikler: olculen degerin yaklasik 10 kati. Olcum (08.12.2026, 2 cekirdekli Linux kapsayici, 3 calisma):
-    // cozme 58-71 µs, dolu gecmise ekleme 3-7 ms, acilista okuma 24-26 ms (dosya 389 KB).
+    // Esikler olcumle kondu. Gelistirici bilgisayari (09.12.2026, AMD Athlon Silver 7120U, 2 cekirdek, Release):
+    // cozme 155 µs, dolu gecmise ekleme 24,2 ms, acilista okuma 46,2 ms (dosya 405 KB) -> esikler ~4-6 kat pay birakir.
+    // (Linux kapsayicida 3 calisma: 58-71 µs, 3-7 ms, 24-26 ms.)
     private const double ESIK_COZME_MIKROSANIYE = 700;
     private const double ESIK_EKLEME_MS = 100;
     private const double ESIK_OKUMA_MS = 300;
