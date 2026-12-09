@@ -1,0 +1,26 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- Smoke testleri: gercek parcalar Windows'ta birlikte calisiyor mu? (WinForms + WinRT ses: SADECE Windows)
+       - Translator.exe'nin gercek DI kayitlari eksiksiz, pencere olusuyor.
+       - Exe acilir ve duzgun kapanir (gecici veri klasoruyle; gercek gecmise dokunmaz).
+       - Gercek MyMemory'ye bir ceviri (internet yoksa / gunluk hak dolduysa "Inconclusive").
+       - Gercek Windows sesiyle kisa bir okuma (Turkce ses ya da ses cihazi yoksa "Inconclusive"). -->
+  <PropertyGroup>
+    <TargetFramework>net10.0-windows10.0.19041.0</TargetFramework>
+    <EnableWindowsTargeting>true</EnableWindowsTargeting>
+    <UseWindowsForms>true</UseWindowsForms>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="MSTest" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Using Include="Microsoft.VisualStudio.TestTools.UnitTesting" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\src\Translator.WinForms\Translator.WinForms.csproj" />
+  </ItemGroup>
+
+</Project>

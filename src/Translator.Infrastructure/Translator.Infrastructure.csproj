@@ -19,6 +19,7 @@
 
   <ItemGroup>
     <InternalsVisibleTo Include="Translator.UnitTests" />
+    <InternalsVisibleTo Include="Translator.PerformanceTests" />
   </ItemGroup>
 
   <ItemGroup>

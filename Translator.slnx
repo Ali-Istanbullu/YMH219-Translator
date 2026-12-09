@@ -3,8 +3,12 @@
     <Project Path="src/Translator.Domain/Translator.Domain.csproj" />
     <Project Path="src/Translator.Application/Translator.Application.csproj" />
     <Project Path="src/Translator.Infrastructure/Translator.Infrastructure.csproj" />
+    <Project Path="src/Translator.Presentation/Translator.Presentation.csproj" />
+    <Project Path="src/Translator.WinForms/Translator.WinForms.csproj" />
   </Folder>
   <Folder Name="/tests/">
+    <Project Path="tests/Translator.PerformanceTests/Translator.PerformanceTests.csproj" />
+    <Project Path="tests/Translator.SmokeTests/Translator.SmokeTests.csproj" />
     <Project Path="tests/Translator.UnitTests/Translator.UnitTests.csproj" />
   </Folder>
 </Solution>
