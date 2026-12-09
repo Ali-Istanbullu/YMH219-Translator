@@ -1,0 +1,14 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- Sunum katmani (Clean Architecture "Interface Adapters"): MVP pasif gorunum. AnaSunucu ekranin butun davranisini
+       yonetir, IAnaGorunum'u (formu) sadece arayuz uzerinden bilir; WinForms'u, HTTP'yi, dosyayi BILMEZ.
+       Bu yuzden birim testleri her yerde (Linux CI dahil) calisir. Komutlari Application'a MediatR ile gonderir. -->
+  <ItemGroup>
+    <InternalsVisibleTo Include="Translator.UnitTests" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\Translator.Application\Translator.Application.csproj" />
+  </ItemGroup>
+
+</Project>
