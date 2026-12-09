@@ -3,7 +3,8 @@
   <!-- Birim testleri. Gercek ag ve ses yok:
        - Domain kurallari; Application isleyicileri + dogrulama (gercek MediatR hatti, dis servisler elle yazilmis sahte).
        - Infrastructure: MyMemory cevabi ve yeniden deneme hatti (gercek DI, ag yerine SahteHttpIsleyici),
-         gecmis dosyasi (gecici klasorde gercek dosya), ayarlar.json. -->
+         gecmis dosyasi (gecici klasorde gercek dosya), ayarlar.json.
+       - Presentation: AnaSunucu sahte gorunumle (form yok), gercek MediatR hattiyla. -->
   <PropertyGroup>
     <!-- Infrastructure Windows hedefli (WinRT seslendirme); testler Linux'ta da derlenip calisir (ses testi yok). -->
     <TargetFramework>net10.0-windows10.0.19041.0</TargetFramework>
@@ -23,6 +24,7 @@
     <ProjectReference Include="..\..\src\Translator.Domain\Translator.Domain.csproj" />
     <ProjectReference Include="..\..\src\Translator.Application\Translator.Application.csproj" />
     <ProjectReference Include="..\..\src\Translator.Infrastructure\Translator.Infrastructure.csproj" />
+    <ProjectReference Include="..\..\src\Translator.Presentation\Translator.Presentation.csproj" />
   </ItemGroup>
 
 </Project>
