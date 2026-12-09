@@ -79,6 +79,10 @@ internal sealed class AnaForm : Form, IAnaGorunum
         durumCubugu.Items.Add(durum);
         Controls.Add(durumCubugu);
 
+        // Sozluk: "Benzerlik" sabit, "Ceviri" kalan genisligi doldurur (yatay kaydirma cubugu cikmaz).
+        alternatifler.ClientSizeChanged += (_, _) =>
+            alternatifler.Columns[0].Width = Math.Max(80, alternatifler.ClientSize.Width - alternatifler.Columns[1].Width);
+
         ipucu.SetToolTip(degistir, "Dilleri değiştir (çeviri, yeni metin olur)");
         ipucu.SetToolTip(gecmis, "Bir satıra tıklayınca o çeviri yeniden yüklenir");
 
