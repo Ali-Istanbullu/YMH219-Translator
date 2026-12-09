@@ -53,7 +53,7 @@ internal sealed class MyMemoryCeviriServisi(HttpClient istemci, MyMemoryAyarlari
             // Iptali kullanici istemediyse bu da zaman asimidir. Kullanici iptali oldugu gibi yukari gider.
             throw new CeviriHatasi(CeviriHataTuru.ZamanAsimi, hata);
         }
-        return MyMemoryCevapCozucu.Coz(govde);
+        return MyMemoryCevapCozucu.Coz(govde, metin);
     }
 
     // Metin ve e-posta URL'e kacirilarak yazilir ("|" -> %7C, bosluk -> %20, Turkce harfler UTF-8).

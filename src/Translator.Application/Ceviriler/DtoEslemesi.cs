@@ -14,6 +14,6 @@ internal static class DtoEslemesi
         DilListesi.Getir(kayit.HedefDilKodu).Ad,
         kayit.Metin,
         kayit.CeviriMetni,
-        kayit.Alternatifler.Select(a => new AlternatifDto(a.Metin, a.Kalite)).ToList(),
+        kayit.Alternatifler.Select(a => new AlternatifDto(a.Metin, a.Benzerlik)).ToList(),
         kayit.Zaman);
 }

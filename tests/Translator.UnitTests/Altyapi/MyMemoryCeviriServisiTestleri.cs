@@ -16,11 +16,13 @@ public sealed class MyMemoryCeviriServisiTestleri
           "responseStatus": 200,
           "responseDetails": "",
           "matches": [
-            { "translation": "Merhaba dünya", "match": 1 },
-            { "translation": "Selam dünya", "match": 0.74 },
-            { "translation": "selam DÜNYA", "match": 0.7 },
-            { "translation": "Merhabalar", "quality": "85" },
-            { "translation": "  ", "match": 0.5 }
+            { "segment": "Hello world", "translation": "Merhaba dünya", "match": 1 },
+            { "segment": "Hello, world!", "translation": "Selam dünya", "match": 0.74 },
+            { "segment": "hello world", "translation": "selam DÜNYA", "match": 0.7 },
+            { "segment": "HELLO WORLD", "translation": "Merhabalar", "quality": "85" },
+            { "segment": "Hello world", "translation": "  ", "match": 0.5 },
+            { "segment": "Hello world again", "translation": "Yine merhaba dünya", "match": 0.9 },
+            { "translation": "Segmentsiz", "match": 0.9 }
           ]
         }
         """;
@@ -28,7 +30,7 @@ public sealed class MyMemoryCeviriServisiTestleri
     private static readonly Dil Fransizca = DilListesi.Getir("fr");
 
     [TestMethod]
-    public async Task Basarili_CeviriVeTekilAlternatifler_KaliteSirasiyla()
+    public async Task Basarili_SadeceAyniCumleninTekilAlternatifleri_BenzerlikSirasiyla()
     {
         using var kurulum = new AltyapiKurulumu();
         kurulum.Http.Json(BasariliCevap);
@@ -60,6 +62,40 @@ public sealed class MyMemoryCeviriServisiTestleri
         CollectionAssert.AreEqual(
             new[] { new Alternatif("rezervasyon yapın", 99), new Alternatif("kitap", 99) },
             ceviri.Alternatifler.ToArray());
+    }
+
+    [TestMethod]
+    public async Task GercekCevap_SelamNaber_BenzerAmaFarkliCumleElenir()
+    {
+        // MyMemory'nin gercek cevabi (09.12.2026, "selam naber" tr|en). "selam naber kiz" -> "Naber kiz" baska bir
+        // cumlenin (hatali) cevirisi: sozluge GIRMEZ. "Selam, naber?" ana ceviriyle ayni: tekrar etmez.
+        using var kurulum = new AltyapiKurulumu();
+        kurulum.Http.Json("""
+            {"responseData":{"translatedText":"Hey, what's up?","match":0.95},"quotaFinished":false,
+             "responseDetails":"","responseStatus":200,"matches":[
+              {"segment":"Selam, naber?","translation":"Hey, what's up?","source":"tr-TR","target":"en-GB","quality":"74","match":0.95},
+              {"segment":"selam naber kiz","translation":"Naber kiz","source":"tr-TR","target":"en-US","quality":"100","match":0.88},
+              {"segment":"selam naber","translation":"Hi, how are you?","source":"tr-TR","target":"en-GB","quality":70,"match":0.85}]}
+            """);
+
+        Ceviri ceviri = await kurulum.Servis.CevirAsync("selam naber", DilListesi.Turkce, DilListesi.Ingilizce, default);
+
+        Assert.AreEqual("Hey, what's up?", ceviri.Metin);
+        Assert.AreEqual(new Alternatif("Hi, how are you?", 85), ceviri.Alternatifler.Single());
+    }
+
+    [TestMethod]
+    public async Task TurkceBuyukKucukHarf_AyniCumleSayilir()
+    {
+        using var kurulum = new AltyapiKurulumu();
+        kurulum.Http.Json("""
+            {"responseData":{"translatedText":"light"},"responseStatus":200,"matches":[
+              {"segment":"IŞIK","translation":"lamp","match":0.9}]}
+            """);
+
+        Ceviri ceviri = await kurulum.Servis.CevirAsync("ışık", DilListesi.Turkce, DilListesi.Ingilizce, default);
+
+        Assert.AreEqual("lamp", ceviri.Alternatifler.Single().Metin);
     }
 
     [TestMethod]
